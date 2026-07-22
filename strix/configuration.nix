@@ -6,6 +6,8 @@
     ../modules/ollama.nix
     ../modules/searx.nix
     ../modules/snowflake.nix
+    ../modules/strix-options.nix
+    ../modules/wireshark.nix
     ./hardware-configuration.nix
   ];
 
