@@ -23,7 +23,6 @@
     btop
     cliphist
     dig
-    encfs
     ffmpeg
     file
     git
@@ -32,6 +31,7 @@
     htop
     iotop
     jcal
+    jq
     killall
     lsof
     mlocate

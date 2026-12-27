@@ -130,6 +130,9 @@
   environment.systemPackages = with pkgs; [
     wireguard-tools
     direnv
+    vim
+    bat
+    tree
   ];
 
   services.locate = {
