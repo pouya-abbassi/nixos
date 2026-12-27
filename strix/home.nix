@@ -9,6 +9,7 @@
 {
   home.username = "pouya";
   home.homeDirectory = "/home/pouya";
+  home.enableNixpkgsReleaseCheck = false;
 
   home.stateVersion = "26.05";
 
@@ -105,7 +106,7 @@
     slack
     spotify
     st
-    sublime
+    sublime4
     telegram-desktop
     terminator
     thunderbird
@@ -216,9 +217,8 @@
 
   wayland.windowManager.hyprland = {
     enable = true;
-    settings = lib.mkForce (import ./hypr/hyprland.nix);
+    settings = lib.mkForce (import ./hypr/hyprland.nix { inherit lib; });
     xwayland.enable = true;
-    configType = "hyprlang";
   };
 
   services = {
