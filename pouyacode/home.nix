@@ -8,6 +8,7 @@
 {
   home.username = "pouya";
   home.homeDirectory = "/home/pouya";
+  home.enableNixpkgsReleaseCheck = false;
 
   home.stateVersion = "26.05";
 
