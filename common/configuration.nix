@@ -2,7 +2,10 @@
 
 {
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     auto-optimise-store = true;
   };
 
@@ -103,8 +106,8 @@
   };
 
   users.users.root.openssh.authorizedKeys.keys = [
-    '' ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILyvUJK9jI07Vp1jBNUvlOYjX2/QQy+gFtotGtNko4vt pouya@strix ''
-    '' ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9ghAXnjzSQ47x5iswFUgivRwYUt2/r6qdI3GWToiEX pouya@poco ''
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILyvUJK9jI07Vp1jBNUvlOYjX2/QQy+gFtotGtNko4vt pouya@strix "
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9ghAXnjzSQ47x5iswFUgivRwYUt2/r6qdI3GWToiEX pouya@poco "
   ];
 
   services.fail2ban = {

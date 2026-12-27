@@ -1,4 +1,10 @@
-{ pkgs, lib, st, hiddify, ... }:
+{
+  pkgs,
+  lib,
+  st,
+  hiddify,
+  ...
+}:
 
 {
   home.username = "pouya";
@@ -130,25 +136,28 @@
       historyLimit = 100000;
       keyMode = "emacs";
       baseIndex = 1;
-      plugins = (with pkgs.tmuxPlugins; [
-        {
-          plugin = jump;
-        }
-        {
-          plugin = tmux-thumbs;
-          extraConfig = ''
-            set -g @thumbs-key t
-            set -g @thumbs-unique enabled
-            set -g @thumbs-command 'echo -n {} | wl-copy'
-          '';
-        }
-        {
-          plugin = nord;
-          extraConfig = ''
-            set -g @plugin "arcticicestudio/nord-tmux"
-          '';
-        }
-      ]);
+      plugins = (
+        with pkgs.tmuxPlugins;
+        [
+          {
+            plugin = jump;
+          }
+          {
+            plugin = tmux-thumbs;
+            extraConfig = ''
+              set -g @thumbs-key t
+              set -g @thumbs-unique enabled
+              set -g @thumbs-command 'echo -n {} | wl-copy'
+            '';
+          }
+          {
+            plugin = nord;
+            extraConfig = ''
+              set -g @plugin "arcticicestudio/nord-tmux"
+            '';
+          }
+        ]
+      );
       extraConfig = ''
         bind  c  new-window      -c "#{pane_current_path}"
         bind  %  split-window -h -c "#{pane_current_path}"

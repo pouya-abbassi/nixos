@@ -74,12 +74,26 @@
     temperature = {
       critical-threshold = 80;
       format = "{temperatureC}°C {icon}";
-      format-icons = [ "" "" "" ];
+      format-icons = [
+        ""
+        ""
+        ""
+      ];
     };
     backlight = {
       scroll-step = 5;
       format = "{percent}% {icon}";
-      format-icons = [ "" "" "" "" "" "" "" "" "" ];
+      format-icons = [
+        ""
+        ""
+        ""
+        ""
+        ""
+        ""
+        ""
+        ""
+        ""
+      ];
     };
     battery = {
       states = {
@@ -91,7 +105,13 @@
       format-charging = "{capacity}% ";
       format-plugged = "{capacity}% ";
       format-alt = "{time} {icon}";
-      format-icons = [ "" "" "" "" "" ];
+      format-icons = [
+        ""
+        ""
+        ""
+        ""
+        ""
+      ];
     };
     network = {
       format-wifi = "{essid} ({signalStrength}%) ";
@@ -116,7 +136,11 @@
         phone = "";
         portable = "";
         car = "";
-        default = [ "" "" "" ];
+        default = [
+          ""
+          ""
+          ""
+        ];
       };
       on-click = "pavucontrol";
     };

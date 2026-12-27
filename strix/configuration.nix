@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   imports = [
@@ -38,9 +43,12 @@
     networkmanager = {
       enable = true;
       dns = "none";
-      plugins = (with pkgs; [
-        networkmanager-openvpn
-      ]);
+      plugins = (
+        with pkgs;
+        [
+          networkmanager-openvpn
+        ]
+      );
     };
     hostName = "strix";
     # wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -57,7 +65,12 @@
     firewall = rec {
       checkReversePath = "loose";
       logReversePathDrops = true;
-      allowedTCPPortRanges = [{ from = 1714; to = 1764; }];
+      allowedTCPPortRanges = [
+        {
+          from = 1714;
+          to = 1764;
+        }
+      ];
       allowedUDPPortRanges = allowedTCPPortRanges;
     };
   };
@@ -114,7 +127,7 @@
     };
     thunar = {
       enable = true;
-      plugins = with pkgs ; [
+      plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
       ];
@@ -212,13 +225,20 @@
     settings = {
       options.urAccepted = -1;
       devices = {
-        "x4" = { id = "D3VI3WJ-QLE7L4L-VSCUZQE-COORJYU-WAAQNU4-SRZAWBA-R5SYIUS-UYUUVAF"; };
-        "s25" = { id = "GRN2FJF-ISRGNY4-NDTGNYW-5ZXMEPU-FOJXH4R-UZPQIHP-R5MKY5S-WU7UFAR"; };
+        "x4" = {
+          id = "D3VI3WJ-QLE7L4L-VSCUZQE-COORJYU-WAAQNU4-SRZAWBA-R5SYIUS-UYUUVAF";
+        };
+        "s25" = {
+          id = "GRN2FJF-ISRGNY4-NDTGNYW-5ZXMEPU-FOJXH4R-UZPQIHP-R5MKY5S-WU7UFAR";
+        };
       };
       folders = {
         "notes" = {
           path = "~/notes";
-          devices = [ "x4" "s25" ];
+          devices = [
+            "x4"
+            "s25"
+          ];
         };
       };
     };
@@ -242,7 +262,7 @@
     fira-code
     font-awesome
     ubuntu-classic
-    vazir-fonts
+    vazirmatn
     xkcd-font
   ];
 

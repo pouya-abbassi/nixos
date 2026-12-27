@@ -34,13 +34,15 @@
               ";
           };
 
-          "~* \.(?:html|xml)$".extraConfig = "
+          "~* \.(?:html|xml)$".extraConfig =
+            "
               expires 1d;
               add_header Pragma public;
               add_header Cache-Control \"public\";
               ";
 
-          "~* \.(?:ico|css|js|gif|jpe?g|png|woff2)$".extraConfig = "
+          "~* \.(?:ico|css|js|gif|jpe?g|png|woff2)$".extraConfig =
+            "
               expires 30d;
               add_header Pragma public;
 		          add_header Cache-Control \"public\";

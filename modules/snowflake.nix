@@ -5,7 +5,10 @@
     firewall = {
       enable = true;
       allowedUDPPortRanges = [
-        { from = 32768; to = 60999; }
+        {
+          from = 32768;
+          to = 60999;
+        }
       ];
     };
   };

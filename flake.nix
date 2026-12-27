@@ -35,7 +35,19 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, legacy, home-manager, stylix, fg42, deploy-rs, agenix, homeage, ... }:
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      legacy,
+      home-manager,
+      stylix,
+      fg42,
+      deploy-rs,
+      agenix,
+      homeage,
+      ...
+    }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -59,6 +71,7 @@
     in
     rec {
       inherit pkgs;
+      formatter.x86_64-linux = nixpkgs.legacyPackages.${system}.nixfmt-tree;
       nixosConfigurations = {
         strix = nixpkgs.lib.nixosSystem {
           modules = [
@@ -75,10 +88,19 @@
                 fg42.default
                 homeage.homeManagerModules.homeage
               ];
-              home-manager.sharedModules = [{
-                stylix.targets.hyprlock.enable = false;
-              }];
-              home-manager.extraSpecialArgs = { inherit fg42 st hiddify system; };
+              home-manager.sharedModules = [
+                {
+                  stylix.targets.hyprlock.enable = false;
+                }
+              ];
+              home-manager.extraSpecialArgs = {
+                inherit
+                  fg42
+                  st
+                  hiddify
+                  system
+                  ;
+              };
             }
           ];
         };
